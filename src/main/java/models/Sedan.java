@@ -3,7 +3,7 @@ package models;
 public class Sedan extends Vehicle {
     private int bootCapacity;
 
-    public Sedan(String brand, String model, int yearOfManufacture, String fuelType, int bootCapacity) {
+    public Sedan(String brand, String model, int yearOfManufacture, FuelType fuelType, int bootCapacity) {
         super(brand, model, yearOfManufacture, fuelType);
         this.bootCapacity = bootCapacity;
     }
@@ -21,6 +21,6 @@ public class Sedan extends Vehicle {
         return "Con su espacioso maletero de " + getBootCapacity() +
                 " litros y un diseño pensado para el confort, el " + super.getBrand() + " "
                 + super.getModel() + " es el compañero idedal para viajes familiares y " +
-                "trayectos diarios con estilo.";
+                "trayectos diarios con estilo." + "\n";
     }
 }

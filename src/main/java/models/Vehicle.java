@@ -4,10 +4,10 @@ package models;
 public abstract class Vehicle {
     private String brand;
     private String model;
-    private String fuelType;
+    private FuelType fuelType;
     private int yearOfManufacture;
 
-    public Vehicle(String brand, String model, int yearOfManufacture, String fuelType) {
+    public Vehicle(String brand, String model, int yearOfManufacture, FuelType fuelType) {
         this.brand = brand;
         this.model = model;
         this.yearOfManufacture = yearOfManufacture;
@@ -30,11 +30,11 @@ public abstract class Vehicle {
         this.model = model;
     }
 
-    public String getFuelType() {
+    public FuelType getFuelType() {
         return fuelType;
     }
 
-    public void setFuelType(String fuelType) {
+    public void setFuelType(FuelType fuelType) {
         this.fuelType = fuelType;
     }
 

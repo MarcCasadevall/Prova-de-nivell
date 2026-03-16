@@ -1,5 +1,6 @@
 package utils;
 
+import models.FuelType;
 import models.Vehicle;
 
 import java.util.ArrayList;
@@ -21,7 +22,41 @@ public class Service {
         vehicleArrayList.add(vehicle);
     }
 
-    public void getVehiclesList() {
-        vehicleArrayList.forEach(vehicle -> System.out.println(vehicle.toString()));
+    public void printVehiclesList() {
+        vehicleArrayList.forEach(vehicle -> System.out.println(
+                vehicle.getBrand() + " " +
+                        vehicle.getModel() + " " +
+                        vehicle.getYearOfManufacture() + " " +
+                        vehicle.getFuelType() + "\n"));
+    }
+
+    public void filterVehiclesByYear(int year) {
+        vehicleArrayList.forEach(vehicle -> {
+            if (vehicle.getYearOfManufacture() >= year) {
+                System.out.println(
+                        vehicle.getBrand() + " " +
+                                vehicle.getModel() + " " +
+                                vehicle.getYearOfManufacture() + " " +
+                                vehicle.getFuelType() + "\n"
+                );
+            }
+        });
+    }
+
+    public void filterVehiclesByTypeAndFuel(Class<?> vehicleType, FuelType fuelType) {
+
+        vehicleArrayList.forEach(vehicle -> {
+
+            if (vehicleType.isInstance(vehicle) && vehicle.getFuelType() == fuelType) {
+
+                System.out.println(
+                        vehicle.getBrand() + " " +
+                                vehicle.getModel() + " " +
+                                vehicle.getYearOfManufacture()
+                );
+
+            }
+
+        });
     }
 }

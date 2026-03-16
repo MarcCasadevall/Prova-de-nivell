@@ -5,7 +5,7 @@ package models;
 public class Sport extends Vehicle{
     private String topSpeed;
 
-    public Sport(String brand, String model, int yearOfManufacture, String fuelType, String topSpeed) {
+    public Sport(String brand, String model, int yearOfManufacture, FuelType fuelType, String topSpeed) {
         super(brand, model, yearOfManufacture, fuelType);
         this.topSpeed = topSpeed;
     }
@@ -21,7 +21,7 @@ public class Sport extends Vehicle{
     @Override
     public String toString() {
         return "Diseñado para quienes viven la carretera intensamente: el " + super.getBrand() + " "
-                + super.getModel() + "alcanza una velocidad máxima de " + getTopSpeed() +
-                ", combinando elegancia y rendimiento en cada curva.";
+                + super.getModel() + " alcanza una velocidad máxima de " + getTopSpeed() +
+                ", combinando elegancia y rendimiento en cada curva." + "\n";
     }
 }
